@@ -45,6 +45,7 @@
 | 知识包发布 | 只有 `build_status=success` 且 `eval_status=passed` 的不可变版本能移动包的 `current_release_id`；回滚同样复用已通过版本 | `knowledge_registry.py::publish_release / rollback_release` |
 | `artifact_manifest.json` | release 产物清单，记录语义产物（bm25 / chunks / chroma.sqlite3）的大小和 SHA-256；chroma 派生段文件打开即重写、不参与校验 | `release_artifacts.py` |
 | `/kb-admin` | 知识包管理页，展示包 / 版本 / 省份绑定 / 审计 / 检索预览；写操作仅系统管理员，省级业务管理员只读本省组合 | `backend/static/kb-admin.html` / `backend/app/api/kb_admin.py` |
+| 知识包漂移 | 知识包源内容与已发布 release 不一致的状态；检测脚本输出 OK / DRIFT / NEW / PENDING / CHECK / ORPHAN，生产机每 2 小时自动检测，有漂移即触发发布链路 | `scripts/kb_pack_drift.py` / `docs/runbooks/20261030-kb-drift-monitor-and-release-chain.md` |
 | `adopted_sources` | 省级包已采纳的外部参考资料；来源 `source` 原样保留，适用范围由包归属决定 | `knowledge-base/packs/*/manifest.json` |
 | 标准调查点目录 | 供白名单表单选择的省 / 市 / 县 / 乡 / 社区标准调查点集合；它不是账号数据或知识内容 | `backend/data/region_points.json` |
 

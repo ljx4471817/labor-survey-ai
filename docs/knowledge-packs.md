@@ -99,6 +99,16 @@ LSX_KB_PACK_ENABLED=0
 
 如需回退某个省的包版本，在 `/kb-admin` 将该包 `current_release_id` 切回已通过的历史 release；不要删除旧 release 目录。
 
+### 5. 漂移监控与生产自动发布链路（2026-10-30 起）
+
+```bash
+python scripts/kb_pack_drift.py   # 打印每个包状态：OK / DRIFT / NEW / PENDING / CHECK / ORPHAN
+```
+
+- 比对 `knowledge-base/packs/<包>` 源内容哈希 vs 注册库已发布版本；基线状态在每台机器的 `~/.hermes/kb_pack_state.json`（不入仓）。
+- 生产机 Hermes cron 每 2 小时跑一次：无变化静默；有漂移自动执行「构建 → 影子 Eval → 发布 → 记基线」七步链路，全程不重启服务。
+- 完整七步链路、红线与无 Hermes 人工等价流程见 `docs/runbooks/20261030-kb-drift-monitor-and-release-chain.md`。
+
 ## 日志与追踪
 
 `query_log` 记录：

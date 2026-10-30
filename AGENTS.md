@@ -182,6 +182,8 @@ python scripts/split_knowledge_packs.py           # 生成 / 更新 packs（原 
 python scripts/build_release_index.py --release-id <release_id> --pack-root knowledge-base/packs/<kb_id> --register --actor <phone>  # 构建并自动登记（包不存在自动建 draft；content_hash 绑定 manifest）；同 release 禁止重建
 # 发布 / 回滚 / 绑定走 /kb-admin 或 /api/admin/kb/*；建包与登记在开发机脚本链路（ADR 0028 职责分离）；发布前必须 Eval 通过
 # 多知识包检索开关：LSX_KB_PACK_ENABLED=1；默认 0 时生产继续用旧 flat 索引
+# 多知识包漂移检测：比对 packs 源内容 vs 注册库已发布版本（生产机 Hermes cron 每 2h 自动跑）
+python scripts/kb_pack_drift.py  # OK=一致 / DRIFT=内容变了未发布 / PENDING=构建了未发布；详见 docs/runbooks/20261030-kb-drift-monitor-and-release-chain.md
 
 # 知识库：新题库入库流程（4 阶段；详见 kb-update-workflow skill）
 python scripts/ingest_source.py knowledge-base/raw/<new>.docx
