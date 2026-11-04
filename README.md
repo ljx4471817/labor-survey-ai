@@ -12,7 +12,7 @@
 
 - ✅ 后端：FastAPI + chat / conversations / hot-questions / feedback / auth / admin / quiz / whitelist / knowledge-admin 分域 API（voice 2026-06-21 已停用）
 - ✅ 前端：H5 多页面（对话 / 登录 / 答题 / 测验管理 / 完成率 / 统一后台 / 白名单管理 / 知识包管理），支持服务端会话历史、开始新对话与近一月热点问题
-- ✅ 知识库：Vector + BM25 hybrid 双轨检索，577 条（435 QA + 142 制度 chunk）
+- ✅ 知识库：Vector + BM25 hybrid 双轨检索，578 条（432 QA + 146 制度 chunk）；制度底本已切换 2027 版，`rebuild_all.py` 自动选择最新年度制度（同年份优先 `定稿`，其次 `修订转换`）
 - ✅ 鉴权：手机号白名单 + HMAC token（`whitelist.db` 实时唯一事实源）；双维度权限 admin_level × sys_role + 写操作审计
 - ✅ 后台：统一数据看板 dashboard（KB 复核队列 / 使用监测 + 7/30 日使用频率趋势）+ 区域 5 级下钻；顶部导航进入白名单管理、月度测验系统（出题 / 下发 / 完成率）与知识包管理
 - ✅ 多知识包：全国基础包 + 省级覆盖包、独立 release 索引、`rule_key` 覆盖与省份绑定已完成；生产检索默认仍走旧 flat 链路（`LSX_KB_PACK_ENABLED=0`）
@@ -119,6 +119,13 @@ labor-survey-ai/
 - `docs/adr/0020-服务端会话历史.md` — 永久会话、上下文与最近 10 轮回看
 - `docs/adr/0021-标准调查点选择与账号类型表单.md` — 标准调查点唯一数据源与表单治理
 - `docs/adr/0022-使用频率趋势与前台新对话入口.md` — 使用频率口径与前台会话入口
+- `docs/adr/0023-包工头就业判定身份持续原则.md` — 包工头持续就业口径
+- `docs/adr/0024-包工头F10负面场景统一兜底.md` — 负面场景固定兜底
+- `docs/adr/0025-数据库双后端SQLite-PostgreSQL.md` — SQLite / PostgreSQL 双后端
+- `docs/adr/0026-多知识包与省级口径覆盖.md` — 全国包 + 省级覆盖包
+- `docs/adr/0027-知识包按适用范围归类.md` — 内容适用范围与来源出处分离
+- `docs/adr/0028-知识包管理职责分离.md` — 运营动作与建包登记分离
+- `docs/adr/0029-2027指标编号顺移与索引源选择.md` — 2027 指标编号、模块落位与最新制度源选择
 - `docs/adr/0015-权限系统双维度.md` — admin_level × sys_role + 审计表 + 分级网页维护
 
 ## 项目级 Codex Skills（`.codex/skills/`，已 git 入仓）

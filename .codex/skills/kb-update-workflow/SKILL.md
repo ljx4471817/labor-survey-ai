@@ -84,8 +84,7 @@ python scripts/add_faq_entries.py reports/approved-<stem>.json
 
 ```bash
 python scripts/validate_faq.py --strict
-python scripts/build_kb.py --full
-python scripts/build_bm25.py --full
+python scripts/rebuild_all.py --incremental
 python scripts/run_eval.py --phone 15519106778
 ```
 
