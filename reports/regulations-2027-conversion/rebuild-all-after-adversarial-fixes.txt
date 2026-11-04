@@ -1,0 +1,33 @@
+C:\Users\Administrator\AppData\Local\Programs\Python\Python310\lib\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (7.4.3)/charset_normalizer (3.1.0) doesn't match a supported version!
+  warnings.warn(
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\ADMINI~1\AppData\Local\Temp\jieba.cache
+Loading model cost 0.632 seconds.
+Prefix dict has been built successfully.
+============================================================
+模式: 全量重建
+============================================================
+
+[1/4] 从 markdown 源文件重新生成 chunks.jsonl...
+  劳动力调查制度（2027年定期报表）-修订转换.md: 58 chunks
+  劳动力调查专业题库（24年8月）.md: 14 chunks
+  劳动力调查及指标讲解.md: 36 chunks
+  四川劳动力调查技能测试题题库2026.md: 38 chunks
+chunks.jsonl 已写入 146 条
+
+[2/4] 写入 Chroma chunk 条目...
+已删除 142 条旧 chunk
+  chunk: added=146 skipped=0 failed=0
+
+[3/4] 写入 Chroma QA 条目...
+已删除 432 条旧 QA
+  QA: added=432 skipped=0 failed=0
+
+[4/4] 构建 BM25 索引...
+  BM25: total=578 (qa=432 chunk=146)
+
+============================================================
+完成！耗时 153.9s
+  Chroma: D:\code_codex\labor-survey-ai\backend\data\chroma
+  BM25:   D:\code_codex\labor-survey-ai\backend\data\bm25_index.json
+============================================================

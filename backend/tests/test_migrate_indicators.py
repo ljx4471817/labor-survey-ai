@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -230,3 +231,49 @@ def test_text_replacement_handles_chinese_adjacency():
     assert faq[0]["answer"] == "答案引用F30和F30.1。"
     assert faq[0]["keywords"] == ["F30", "F30.1"]
     assert faq[0]["indicators"] == ["F30", "F30.1"]
+
+def test_validation_error_exits_nonzero_for_dry_run_and_write(tmp_path):
+    module = load_module()
+    map_path = tmp_path / "invalid-map.json"
+    write_json(
+        map_path,
+        {
+            "target_version": "2027",
+            "date": "2026-11-04",
+            "renamed": {},
+            "removed": ["F999999"],
+            "added": [],
+        },
+    )
+
+    script_path = Path(module.__file__)
+    for extra_args in ([], ["--write"]):
+        result = subprocess.run(
+            [sys.executable, str(script_path), str(map_path), *extra_args],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+
+        assert result.returncode == 1
+        assert "Migration map validation errors" in result.stdout
+        assert "removed 'F999999' not in current catalog" in result.stdout
+
+
+def test_migrate_eval_replaces_nonempty_question_and_source_section():
+    module = load_module()
+    evals = [
+        {
+            "id": "001",
+            "question": "F31相关问题怎么填？",
+            "expected_source_section": "F31指标讲解 / 问题31",
+        }
+    ]
+    mmap = {"renamed": {"F31": "F30"}}
+
+    stats = module.migrate_eval(evals, mmap)
+
+    assert stats == {"eval_body_replaces": 2}
+    assert evals[0]["question"] == "F30相关问题怎么填？"
+    assert evals[0]["expected_source_section"] == "F30指标讲解 / 问题30"

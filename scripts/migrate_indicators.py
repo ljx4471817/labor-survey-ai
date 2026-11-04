@@ -207,7 +207,8 @@ def apply_catalog_changes(catalog: dict, mmap: dict) -> None:
     catalog["total_indicators"] = sum(len(mod) for mod in catalog["modules"].values())
 
 
-def migrate(migration_map_path: str, dry_run: bool = True):
+def migrate(migration_map_path: str, dry_run: bool = True) -> int:
+    """Run migration validation/apply and return a process-style status code."""
     mmap = load_json(migration_map_path)
     catalog = load_json(CATALOG_PATH)
     faq = load_json(FAQ_PATH)
@@ -220,7 +221,9 @@ def migrate(migration_map_path: str, dry_run: bool = True):
             print(f"  ERROR: {error}")
         if dry_run:
             print("Fix these before running with --write.")
-        return
+        else:
+            print("No files were written. Fix the migration map and retry.")
+        return 1
 
     faq_stats, affected_ids = migrate_faq(faq, mmap, catalog)
     eval_stats = migrate_eval(evals, mmap)
@@ -260,11 +263,19 @@ def migrate(migration_map_path: str, dry_run: bool = True):
             json.dump(catalog, f, ensure_ascii=False, indent=2)
         print(f"\nWritten: {FAQ_PATH}, {EVAL_PATH}, {CATALOG_PATH}")
 
+    return 0
+
+
+def main(argv=None) -> int:
+    """CLI entry point returning a nonzero status on validation failure."""
+    args = sys.argv[1:] if argv is None else list(argv)
+    if not args:
+        print("Usage: python scripts/migrate_indicators.py <migration_map.json> [--write]")
+        return 1
+    migration_map_path = args[0]
+    dry_run = "--write" not in args
+    return migrate(migration_map_path, dry_run=dry_run)
+
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python scripts/migrate_indicators.py <migration_map.json> [--write]")
-        sys.exit(1)
-    migration_map_path = sys.argv[1]
-    dry_run = "--write" not in sys.argv
-    migrate(migration_map_path, dry_run=dry_run)
+    sys.exit(main())
