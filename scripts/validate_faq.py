@@ -179,6 +179,10 @@ def check_indicators(qa: dict, report: Report, all_catalog_codes: set[str]) -> N
         report.add("warning", "indicators_review_needed", qa_id,
                    "indicators 字段需人工标注")
         return
+    if qa.get("_indicators_removed"):
+        report.add("warning", "indicators_removed_pending", qa_id,
+                   "已标记制度删除指标，待人工改写或删除")
+        return
     indicators = qa.get("indicators")
     if indicators is None:
         report.add("warning", "indicators_missing", qa_id,

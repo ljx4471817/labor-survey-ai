@@ -12,7 +12,7 @@ description: >
 
 # 制度变更迁移 — Annual Knowledge-Base Sync
 
-> Skill for **D:\code\labor-survey-ai**. Project-specific. Project root must be
+> Skill for **D:\code_codex\labor-survey-ai**. Project-specific. Project root must be
 > that path. The full machinery (`migrate_indicators.py`, `validate_faq.py`,
 > `build_bm25.py`, `run_eval.py`, `indicator_catalog.json`) already exists —
 > this skill is the **operator** that drives it.
@@ -181,7 +181,7 @@ chunk 和 QA 完全解耦：chunk 入库不影响 QA 检索，QA 迁移也不动
 ## 调取方式
 
 用户提供一个新制度文档所在目录的路径即可，例如：
-- "制度变更，文档在 `D:\code\labor-survey-ai\knowledge-base\raw\markdown\2027\`"
+- "制度变更，文档在 `D:\code_codex\labor-survey-ai\knowledge-base\raw\markdown\2027\`"
 - "对齐 2027 年新制度，文档已经放到 `D:/docs/2027-system/`"
 
 skill 启动后**先把整个流程的计划打印给用户看**，再开始第一步。每一步执行后简短汇报"这一步做了什么、产出什么、下一步做什么"，不要堆到最后再说。
