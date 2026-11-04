@@ -42,8 +42,6 @@ from build_chunks import (
     split_paragraphs,
     BATCH_SIZE,
     INDICATOR_RE,
-    CHUNK_SIZE,
-    CHUNK_OVERLAP,
 )
 from build_kb import EmbeddingClient as KBEmbeddingClient  # 同构
 
@@ -52,8 +50,8 @@ _REGULATION_YEAR_RE = re.compile(r"(20\d{2})")
 
 
 def _regulation_year(md_path: Path) -> str | None:
-    """文件名同时含「制度」和四位年份时返回该年份，否则 None。"""
-    if "制度" not in md_path.name:
+    """文件名同时含「劳动力调查制度」和四位年份时返回该年份，否则 None。"""
+    if "劳动力调查制度" not in md_path.name:
         return None
     match = _REGULATION_YEAR_RE.search(md_path.name)
     return match.group(1) if match else None
@@ -119,8 +117,8 @@ def regenerate_chunks_jsonl(md_root: Path, chunks_path: Path) -> list[dict]:
         try:
             chunks = make_chunks_for_md(md_path)
         except Exception as e:
-            print(f"[WARN] skip {md_path.name}: {e}")
-            continue
+            print(f"[FAIL] {md_path.name}: {e}")
+            raise
         all_chunks.extend(chunks)
         print(f"  {md_path.name}: {len(chunks)} chunks")
 

@@ -35,11 +35,6 @@ def load_json(path):
         return json.load(f)
 
 
-def build_code_regex(code: str) -> re.Pattern:
-    """Build regex to match an indicator code as a word in text."""
-    return re.compile(r"\b" + re.escape(code) + r"\b")
-
-
 def _alternation(keys) -> str:
     return "|".join(re.escape(key) for key in sorted(keys, key=len, reverse=True))
 
@@ -70,8 +65,8 @@ def replace_renamed_text(text: str, renamed: dict) -> str:
     return text
 
 
-def migrate_faq(faq: list, mmap: dict, catalog: dict) -> dict:
-    """Migrate indicators in FAQ entries. Returns stats."""
+def migrate_faq(faq: list, mmap: dict, catalog: dict) -> tuple[dict, dict]:
+    """Migrate indicators in FAQ entries. Returns stats and affected IDs."""
     renamed = mmap.get("renamed", {})
     removed = set(mmap.get("removed", []))
     all_catalog_codes = set()
@@ -251,6 +246,10 @@ def migrate(migration_map_path: str, dry_run: bool = True) -> int:
             f"\n{faq_stats['removed_flags']} entries tagged with _indicators_removed — "
             "open faq.json and search for this key to review them."
         )
+
+    if faq_stats["errors"]:
+        print("\nNo files were written due to validation errors.")
+        return 1
 
     if dry_run:
         print("\n[Dry run — no changes written. Use --write to apply.]")

@@ -175,6 +175,11 @@ def category_stats(qas: list[dict]) -> dict[str, int]:
 
 def check_indicators(qa: dict, report: Report, all_catalog_codes: set[str]) -> None:
     qa_id = str(qa.get("id", ""))
+    indicators = qa.get("indicators")
+    if indicators is not None and not isinstance(indicators, list):
+        report.add("error", "indicators_not_list", qa_id,
+                   "indicators 必须是数组")
+        return
     if qa.get("_indicators_review"):
         report.add("warning", "indicators_review_needed", qa_id,
                    "indicators 字段需人工标注")
@@ -183,14 +188,9 @@ def check_indicators(qa: dict, report: Report, all_catalog_codes: set[str]) -> N
         report.add("warning", "indicators_removed_pending", qa_id,
                    "已标记制度删除指标，待人工改写或删除")
         return
-    indicators = qa.get("indicators")
     if indicators is None:
         report.add("warning", "indicators_missing", qa_id,
                    "缺少 indicators 字段（运行 backfill_indicators.py）")
-        return
-    if not isinstance(indicators, list):
-        report.add("error", "indicators_not_list", qa_id,
-                   "indicators 必须是数组")
         return
     for code in indicators:
         if code not in all_catalog_codes:

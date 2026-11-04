@@ -9,6 +9,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import pytest
+
 
 def load_rebuild_all():
     path = Path(__file__).resolve().parents[2] / "scripts" / "rebuild_all.py"
@@ -79,3 +81,20 @@ def test_regenerate_chunks_jsonl_filters_old_regulation(tmp_path):
     assert "劳动力调查制度（2027年定期报表）-修订转换.md" in sources
     assert "劳动力调查及指标讲解.md" in sources
     assert chunks_path.exists()
+
+def test_regenerate_chunks_jsonl_propagates_source_error(tmp_path, monkeypatch):
+    module = load_rebuild_all()
+    md_root = tmp_path / "markdown"
+    make_tree(md_root, ["劳动力调查制度（2027年定期报表）-修订转换.md"])
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text("existing\n", encoding="utf-8")
+
+    def fail(_path):
+        raise RuntimeError("parse failed")
+
+    monkeypatch.setattr(module, "make_chunks_for_md", fail)
+
+    with pytest.raises(RuntimeError, match="parse failed"):
+        module.regenerate_chunks_jsonl(md_root, chunks_path)
+
+    assert chunks_path.read_text(encoding="utf-8") == "existing\n"

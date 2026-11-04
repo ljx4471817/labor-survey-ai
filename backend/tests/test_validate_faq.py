@@ -19,7 +19,7 @@ def test_bad_id_format_is_reported_once(tmp_path):
         "id": "bad-id",
         "category": "测试",
         "question": "这条测试数据是否会重复报错？",
-        "answer": "这是一条足够长的测试答案，用来通过最小答案长度校验并验证 ID 格式只被检查一次，同时确认已删除指标只进入待复核警告而不会产生未知编号错误。",
+        "answer": "这是一条足够长的测试答案，用来通过最小答案长度校验并验证 ID 格式只被检查一次。",
         "source": "测试依据",
         "keywords": ["测试", "ID", "校验"],
     }

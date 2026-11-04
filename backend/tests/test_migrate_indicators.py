@@ -18,7 +18,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
 
 
-def test_body_text_replacement_is_atomic_for_rename_chain(tmp_path):
+def test_body_text_replacement_is_atomic_for_rename_chain():
     module = load_module()
     faq = [
         {
@@ -277,3 +277,50 @@ def test_migrate_eval_replaces_nonempty_question_and_source_section():
     assert stats == {"eval_body_replaces": 2}
     assert evals[0]["question"] == "F30相关问题怎么填？"
     assert evals[0]["expected_source_section"] == "F30指标讲解 / 问题30"
+
+def test_faq_validation_error_returns_nonzero_and_does_not_write(tmp_path, monkeypatch):
+    module = load_module()
+    faq_path = tmp_path / "faq.json"
+    eval_path = tmp_path / "eval.json"
+    catalog_path = tmp_path / "catalog.json"
+    map_path = tmp_path / "map.json"
+
+    original_faq = [
+        {
+            "id": "001",
+            "source": "old",
+            "question": "old?",
+            "answer": "old answer",
+            "keywords": ["old"],
+            "indicators": ["F999"],
+        }
+    ]
+    write_json(faq_path, original_faq)
+    write_json(eval_path, [])
+    write_json(
+        catalog_path,
+        {
+            "version": "2026",
+            "last_updated": "2026-01-01",
+            "modules": {"work": {"F10": {"description": "ok"}}},
+        },
+    )
+    write_json(
+        map_path,
+        {
+            "target_version": "2027",
+            "date": "2026-11-04",
+            "renamed": {},
+            "removed": [],
+            "added": [],
+        },
+    )
+
+    monkeypatch.setattr(module, "FAQ_PATH", faq_path)
+    monkeypatch.setattr(module, "EVAL_PATH", eval_path)
+    monkeypatch.setattr(module, "CATALOG_PATH", catalog_path)
+
+    status = module.migrate(str(map_path), dry_run=False)
+
+    assert status == 1
+    assert json.loads(faq_path.read_text(encoding="utf-8")) == original_faq
