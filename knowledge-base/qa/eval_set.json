@@ -1274,7 +1274,7 @@
     "id": "eval-068",
     "type": "in_kb",
     "category": "收入相关",
-    "question": "F26劳动报酬包括哪些？奖金和个人缴纳的社保算吗？",
+    "question": "F25劳动报酬包括哪些？奖金和个人缴纳的社保算吗？",
     "expected_keywords": [
       "劳动报酬",
       "奖金",

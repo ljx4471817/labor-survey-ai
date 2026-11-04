@@ -26,11 +26,10 @@
 
 ## FAQ 清理
 
-- 迁移后 435 条，删除 2 条过时创建者条目后为 433 条。
-- 已按建议改写 19 条，删除 2 条。
-- 尚待人工处理 9 条：
-  - `083, 093, 125, 127, 139, 306, 308, 319, 335`
-- 清单：`reports/regulations-2027-conversion/removed-entries-review.md`
+- 迁移后 435 条，删除 3 条过时条目后为 432 条。
+- 已按建议改写 27 条，删除 3 条。
+- 待人工处理：0 条（已全部处理）。
+- 清单：`reports/regulations-2027-conversion/removed-entries-review.md`（当前为空）
 - FAQ 验证：0 errors。
 - 另修复 105 个 FAQ 字段和 10 个 eval 字段的顺移正文引用。
 - 制度来源年份已从 2026 对齐到 2027；独立题库和历史年份保留原样。
@@ -38,9 +37,9 @@
 ## 索引与验证
 
 - `rebuild_all.py` 全量重建成功：
-  - Chroma QA：433
+  - Chroma QA：432
   - Chroma chunks：142
-  - BM25：575
+  - BM25：574
 - 全量测试：425 passed，16 skipped。
 - 全量 eval：114/114 = 100%。
 - 本地 8765 后端已停止。
