@@ -84,7 +84,7 @@ description: >
 - `date`: 变更日期
 - `renamed`: 旧→新映射，纯位移场景
 - `removed`: 整条取消的指标
-- `added`: 新增指标，附带 description 和 type
+- `added`: 新增指标，附带 description 和 type；`module` 可选，用于指定目录，默认 `工作情况`
 
 ### 第四步：跑迁移脚本（dry-run → write）
 

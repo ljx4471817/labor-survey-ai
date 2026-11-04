@@ -57,11 +57,23 @@ def _regulation_year(md_path: Path) -> str | None:
     return match.group(1) if match else None
 
 
+_REGULATION_PRIORITY = ("定稿", "修订转换")
+
+
+def _canonical_regulation(paths: list[Path]) -> Path:
+    """同年度多文件时选择 canonical 版本：定稿 > 修订转换 > 路径排序首个。"""
+    for marker in _REGULATION_PRIORITY:
+        matches = [path for path in paths if marker in path.name]
+        if matches:
+            return sorted(matches, key=str)[0]
+    return sorted(paths, key=str)[0]
+
+
 def select_markdown_sources(md_root: Path) -> list[Path]:
     """选择参与 chunk 生成的 markdown 源（只读，不删除历史文件）。
 
     WHY：年度制度迁入年份子目录（如 raw/markdown/2027/）后，顶层仍留有旧版；
-    两版同时入索引会混入口径冲突的条目。规则：全树取年份最新的「制度」文件，
+    两版同时入索引会混入口径冲突的条目。规则：全树取年份最新的「劳动力调查制度」，同年份多文件时按「定稿 > 修订转换」选 canonical 版本，
     旧版只保留在磁盘上、不入索引；其余 markdown 源全部保留。
     """
     top_level = sorted(md_root.glob("*.md"))
@@ -70,7 +82,8 @@ def select_markdown_sources(md_root: Path) -> list[Path]:
     if not years:
         return top_level
     latest = max(years)
-    newest_regulations = [p for p in regulation_files if _regulation_year(p) == latest]
+    same_year = [p for p in regulation_files if _regulation_year(p) == latest]
+    newest_regulations = [_canonical_regulation(same_year)]
     other_top_level = [p for p in top_level if _regulation_year(p) is None]
     return sorted(set(other_top_level) | set(newest_regulations), key=str)
 

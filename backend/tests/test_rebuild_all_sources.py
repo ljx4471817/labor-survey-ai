@@ -98,3 +98,17 @@ def test_regenerate_chunks_jsonl_propagates_source_error(tmp_path, monkeypatch):
         module.regenerate_chunks_jsonl(md_root, chunks_path)
 
     assert chunks_path.read_text(encoding="utf-8") == "existing\n"
+
+
+def test_same_year_regulation_prefers_final_file(tmp_path):
+    module = load_rebuild_all()
+    final_file = "2027/劳动力调查制度（2027年定期报表）-定稿.md"
+    converted_file = "2027/劳动力调查制度（2027年定期报表）-修订转换.md"
+    other_source = "劳动力调查及指标讲解.md"
+    make_tree(tmp_path, [final_file, converted_file, other_source])
+
+    selected = module.select_markdown_sources(tmp_path)
+
+    assert tmp_path / final_file in selected
+    assert tmp_path / converted_file not in selected
+    assert tmp_path / other_source in selected

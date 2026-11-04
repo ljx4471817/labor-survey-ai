@@ -324,3 +324,74 @@ def test_faq_validation_error_returns_nonzero_and_does_not_write(tmp_path, monke
 
     assert status == 1
     assert json.loads(faq_path.read_text(encoding="utf-8")) == original_faq
+
+
+def test_added_indicator_uses_optional_module(tmp_path, monkeypatch):
+    module = load_module()
+    faq_path = tmp_path / "faq.json"
+    eval_path = tmp_path / "eval.json"
+    catalog_path = tmp_path / "catalog.json"
+    map_path = tmp_path / "map.json"
+
+    write_json(faq_path, [])
+    write_json(eval_path, [])
+    write_json(
+        catalog_path,
+        {
+            "version": "2026",
+            "last_updated": "2026-01-01",
+            "modules": {
+                "住户信息": {"H1": {"description": "existing"}},
+                "工作情况": {"F10": {"description": "existing"}},
+            },
+        },
+    )
+    write_json(
+        map_path,
+        {
+            "target_version": "2027",
+            "date": "2026-11-04",
+            "renamed": {},
+            "removed": [],
+            "added": [
+                {
+                    "code": "H9",
+                    "description": "new household indicator",
+                    "type": "数值",
+                    "module": "住户信息",
+                }
+            ],
+        },
+    )
+
+    monkeypatch.setattr(module, "FAQ_PATH", faq_path)
+    monkeypatch.setattr(module, "EVAL_PATH", eval_path)
+    monkeypatch.setattr(module, "CATALOG_PATH", catalog_path)
+
+    status = module.migrate(str(map_path), dry_run=False)
+
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    assert status == 0
+    assert "H9" in catalog["modules"]["住户信息"]
+    assert "H9" not in catalog["modules"]["工作情况"]
+
+
+def test_added_indicator_rejects_unknown_module():
+    module = load_module()
+    catalog = {"modules": {"工作情况": {"F10": {"description": "existing"}}}}
+    mmap = {
+        "renamed": {},
+        "removed": [],
+        "added": [
+            {
+                "code": "H9",
+                "description": "new",
+                "type": "数值",
+                "module": "不存在的模块",
+            }
+        ],
+    }
+
+    errors = module.validate_migration_map(mmap, catalog)
+
+    assert any("module '不存在的模块' does not exist" in error for error in errors)

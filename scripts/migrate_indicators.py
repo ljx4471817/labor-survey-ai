@@ -170,6 +170,15 @@ def validate_migration_map(mmap: dict, catalog: dict) -> list:
     for code in mmap.get("removed", []):
         if code not in all_catalog_codes:
             errors.append(f"removed '{code}' not in current catalog")
+
+    module_names = set(catalog["modules"])
+    for added in mmap.get("added", []):
+        code = str(added.get("code", ""))
+        if not code_pattern.fullmatch(code):
+            errors.append(f"added code '{code}' is not a valid F/H indicator code")
+        module_name = added.get("module", "工作情况")
+        if module_name not in module_names:
+            errors.append(f"added '{code}' module '{module_name}' does not exist")
     return errors
 
 
@@ -190,12 +199,12 @@ def apply_catalog_changes(catalog: dict, mmap: dict) -> None:
         catalog["modules"][mod_name][new_code] = value
 
     for added in mmap.get("added", []):
-        if "工作情况" in catalog["modules"]:
-            catalog["modules"]["工作情况"][added["code"]] = {
-                "description": added.get("description", ""),
-                "type": added.get("type", "单选"),
-                "_new_in_version": mmap.get("target_version", "unknown"),
-            }
+        module_name = added.get("module", "工作情况")
+        catalog["modules"][module_name][added["code"]] = {
+            "description": added.get("description", ""),
+            "type": added.get("type", "单选"),
+            "_new_in_version": mmap.get("target_version", "unknown"),
+        }
 
     catalog["last_updated"] = mmap.get("date", catalog.get("last_updated", ""))
     catalog["version"] = mmap.get("target_version", catalog["version"])
