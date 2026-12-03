@@ -1,13 +1,13 @@
 # 内容优化 Prompt
 
-> ⚠️ **本文件是一次性任务的归档 Prompt**（2026-06 初版执行时基线 103 条 QA）。当前 KB 已扩到 335 条（schema v1 完成，见 `docs/04-知识库规范.md` 第四节 + ADR 0008）。
+> ⚠️ **本文件是一次性任务的归档 Prompt**（2026-06 初版执行时基线 103 条 QA）。当前 KB 条数以 `knowledge-base/qa/faq.json` 实时值为准（schema v1 完成，见 `docs/04-知识库规范.md` 第四节 + ADR 0008）。
 >
 > **新增 QA 的标准流程已切换**：
 > - 新题库 / 新文档入库 → 走 `kb-update-workflow` skill（项目级，5 阶段）
 > - 制度年度变更 → 走 `regulations-migrate` skill（项目级，7 步）
 > - 维护流程不再手工执行 Prompt，见 `docs/04-知识库规范.md` 第四节
 >
-> 如确需重跑（重大制度更新时），按下方「Prompt 全文」执行；当前数据基线请改为 **335 条**。
+> 如确需重跑（重大制度更新时），按下方「Prompt 全文」执行；当前数据基线请以 `faq.json` 实时条数为准。
 
 > **历史用途**：在已有 103 条 QA 的基础上，把知识库扩到 250-300 条，重点补"复杂场景案例、询问/沟通技巧、错误示例、问法变体"四大类。
 > **历史使用方式**：把下面「Prompt 全文」整段复制，发给另一个 AI（如 GPT-4、Claude 网页版），让它执行。
@@ -17,7 +17,7 @@
 
 ## 当前知识库现状（必读）
 
-`knowledge-base/qa/faq.json` 已有 103 条（执行本 Prompt 时基线；当前实际 303 条），分布：
+`knowledge-base/qa/faq.json` 本 Prompt 执行时历史基线为 103 条；正文中的“当前实际”值不再维护，以 `faq.json` 实时条数为准。历史分布：
 
 | 分类 | 条数 |
 |------|------|
@@ -54,7 +54,7 @@
 
 # 输入文件
 1. 现有知识库（请先读取）：
-   `<PROJECT_ROOT>\knowledge-base\qa\faq.json`（执行本 Prompt 时基线 103 条；当前实际 303 条，按需调整目标值）
+   `<PROJECT_ROOT>\knowledge-base\qa\faq.json`（本 Prompt 历史基线 103 条；执行时请按实时条数调整目标值）
 
 2. 原始素材（markitdown 转换后的）：
    - `<PROJECT_ROOT>\knowledge-base\raw\markdown\劳动力调查制度（2026年定期报表）-定稿.md`

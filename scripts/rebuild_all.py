@@ -8,7 +8,7 @@
 - 任何需要全量重建 Chroma + BM25 索引的场景
 
 流程：
-1. 从 4 个 markdown 源文件重新生成 chunks.jsonl
+1. 从选定 markdown 源（最新年度制度 + 其它源）重新生成 chunks.jsonl
 2. 从 chunks.jsonl 写入 Chroma chunk 条目
 3. 从 faq.json 写入 Chroma QA 条目
 4. 从 faq.json + chunks.jsonl 构建 BM25 索引
@@ -23,6 +23,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -34,8 +35,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "backend"))
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
-load_dotenv(PROJECT_ROOT / ".env")
-
 from build_chunks import (
     EmbeddingClient,
     text_hash,
@@ -43,10 +42,50 @@ from build_chunks import (
     split_paragraphs,
     BATCH_SIZE,
     INDICATOR_RE,
-    CHUNK_SIZE,
-    CHUNK_OVERLAP,
 )
 from build_kb import EmbeddingClient as KBEmbeddingClient  # 同构
+
+# 年度《劳动力调查制度》文件名中的四位年份（如「劳动力调查制度（2027年定期报表）」）
+_REGULATION_YEAR_RE = re.compile(r"(20\d{2})")
+
+
+def _regulation_year(md_path: Path) -> str | None:
+    """文件名同时含「劳动力调查制度」和四位年份时返回该年份，否则 None。"""
+    if "劳动力调查制度" not in md_path.name:
+        return None
+    match = _REGULATION_YEAR_RE.search(md_path.name)
+    return match.group(1) if match else None
+
+
+_REGULATION_PRIORITY = ("定稿", "修订转换")
+
+
+def _canonical_regulation(paths: list[Path]) -> Path:
+    """同年度多文件时选择 canonical 版本：定稿 > 修订转换 > 路径排序首个。"""
+    for marker in _REGULATION_PRIORITY:
+        matches = [path for path in paths if marker in path.name]
+        if matches:
+            return sorted(matches, key=str)[0]
+    return sorted(paths, key=str)[0]
+
+
+def select_markdown_sources(md_root: Path) -> list[Path]:
+    """选择参与 chunk 生成的 markdown 源（只读，不删除历史文件）。
+
+    WHY：年度制度迁入年份子目录（如 raw/markdown/2027/）后，顶层仍留有旧版；
+    两版同时入索引会混入口径冲突的条目。规则：全树取年份最新的「劳动力调查制度」，同年份多文件时按「定稿 > 修订转换」选 canonical 版本，
+    旧版只保留在磁盘上、不入索引；其余 markdown 源全部保留。
+    """
+    top_level = sorted(md_root.glob("*.md"))
+    regulation_files = sorted(md_root.rglob("*.md"))
+    years = [y for y in (_regulation_year(p) for p in regulation_files) if y]
+    if not years:
+        return top_level
+    latest = max(years)
+    same_year = [p for p in regulation_files if _regulation_year(p) == latest]
+    newest_regulations = [_canonical_regulation(same_year)]
+    other_top_level = [p for p in top_level if _regulation_year(p) is None]
+    return sorted(set(other_top_level) | set(newest_regulations), key=str)
 
 
 def make_chunks_for_md(md_path: Path) -> list[dict]:
@@ -85,14 +124,14 @@ def make_chunks_for_md(md_path: Path) -> list[dict]:
 
 
 def regenerate_chunks_jsonl(md_root: Path, chunks_path: Path) -> list[dict]:
-    """从所有 markdown 源文件重新生成 chunks.jsonl。"""
+    """从选定 markdown 源重新生成 chunks.jsonl（源选择见 select_markdown_sources）。"""
     all_chunks = []
-    for md_path in sorted(md_root.glob("*.md")):
+    for md_path in select_markdown_sources(md_root):
         try:
             chunks = make_chunks_for_md(md_path)
         except Exception as e:
-            print(f"[WARN] skip {md_path.name}: {e}")
-            continue
+            print(f"[FAIL] {md_path.name}: {e}")
+            raise
         all_chunks.extend(chunks)
         print(f"  {md_path.name}: {len(chunks)} chunks")
 
@@ -328,6 +367,8 @@ def build_bm25(faq_path: Path, chunks_path: Path, out_path: Path) -> dict:
 
 
 def main():
+    # load_dotenv 放在 main() 内：import 阶段注入 .env 会污染 pytest 进程（合规红线）
+    load_dotenv(PROJECT_ROOT / ".env")
     parser = argparse.ArgumentParser(description="一站式重建 QA + Chunks + BM25")
     parser.add_argument(
         "--incremental", action="store_true", help="增量模式（仅更新变动条目）"

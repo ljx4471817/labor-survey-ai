@@ -60,6 +60,7 @@
 **迭代 3 进行中**：架构重构已完成（Phase 1-9，eval 114/100% 回归通过）+ KB schema v2 评估（`scenario` 字段）+ 采购落地（材料已就绪，待领导决策后启动域名备案）。
 **阶段 2 已完成 ✅**（2026-09-18，PR #12 已合并）：4 个持久化库（whitelist / conversations / query_log / quiz）接入 SQLite / PostgreSQL 双后端适配层 + 迁移脚本；切库 / 回滚 / 服务器窗口操作见 `docs/pg-migration.md`。
 **多知识包 Phase 0-3 已完成 ✅**：全国基础包 + 贵州包、独立 release 索引、`rule_key` 覆盖、注册库与 `/kb-admin` 已落地；`LSX_KB_PACK_ENABLED` 默认关闭，生产检索仍走旧 flat 链路。运维见 `docs/knowledge-packs.md`；Phase 4 灰度未开始。
+**2027 制度迁移已完成 ✅**（2026-11-04）：catalog 61 指标、FAQ 432 条、eval 114/114、Chroma/BM25 578 条（432 QA + 146 chunk）；详见 `docs/知识库更新与制度更新方法.md` 与 ADR 0029。
 
 参见 `docs/02-可行性审核.md` 第四节「已确认的决策」和 ADR 索引。
 
@@ -95,6 +96,7 @@
 | `0026-多知识包与省级口径覆盖.md` | 全国基础包 + 省级覆盖包、rule_key 覆盖、独立索引、版本兼容与省级绑定 | 多知识库 / 全国扩展 |
 | `0027-知识包按适用范围归类.md` | 知识包按内容适用范围归类，来源出处独立保留；采纳的外省资料不自动生成外省适用包 | 多知识库 / 内容治理 |
 | `0028-知识包管理职责分离.md` | 后台只做运营动作（发布/回滚/绑定/查看），建包登记收敛到开发机 `--register` 链路 | 知识包管理 / 职责分离 |
+| `0029-2027指标编号顺移与索引源选择.md` | 2027 指标编号、`added[].module` 与最新制度源选择 | 制度迁移 / 索引治理 |
 
 ## 目录约定
 
@@ -108,7 +110,7 @@
 | `knowledge-base/qa/` | 结构化 QA JSON | 自由修改 |
 | `knowledge-base/chunks.jsonl` | **构建产物**（markdown→chunk），不入 git | `build_chunks.py` 管理 |
 | `knowledge-base/indicator_catalog.json` | **制度指标目录**（按模块组织的 F/H 编号 + 名称），schema v1 核心 | 制度变更时改 |
-| `knowledge-base/migration_map.json` | **迁移映射**（renamed/removed/added），每次制度变更生成一份 | 自由修改（按需） |
+| `knowledge-base/migration_map.json` | **迁移映射**（renamed/removed/added；`added[].module` 可选，默认 `工作情况`），每次制度变更生成一份 | 自由修改（按需） |
 | `knowledge-base/packs/` | 全国 / 省级知识包内容源（QA、eval、manifest、来源 markdown） | 自由修改，改后重建索引 |
 | `knowledge-base/shared/` | 跨包共享目录（省级行政区划、制度指标目录） | 自由修改，改后人工复核 |
 | `backend/app/` | FastAPI 应用代码 | 自由修改 |
@@ -143,7 +145,7 @@
 codegraph init -i
 
 # 知识库：一站式重建（推荐日常使用）
-# 从 faq.json + 4 个 markdown 源文件重建 Chroma + BM25 索引，避免漏跑
+# 从 faq.json + 选定 Markdown 源（最新年度制度 + 其它源）重建 Chroma + BM25，避免漏跑
 python scripts/rebuild_all.py              # 全量重建
 python scripts/rebuild_all.py --incremental  # 增量更新（仅更新变动条目）
 
@@ -182,6 +184,8 @@ python scripts/split_knowledge_packs.py           # 生成 / 更新 packs（原 
 python scripts/build_release_index.py --release-id <release_id> --pack-root knowledge-base/packs/<kb_id> --register --actor <phone>  # 构建并自动登记（包不存在自动建 draft；content_hash 绑定 manifest）；同 release 禁止重建
 # 发布 / 回滚 / 绑定走 /kb-admin 或 /api/admin/kb/*；建包与登记在开发机脚本链路（ADR 0028 职责分离）；发布前必须 Eval 通过
 # 多知识包检索开关：LSX_KB_PACK_ENABLED=1；默认 0 时生产继续用旧 flat 索引
+# 多知识包漂移检测：比对 packs 源内容 vs 注册库已发布版本（生产机 Hermes cron 每 2h 自动跑）
+python scripts/kb_pack_drift.py  # OK=一致 / DRIFT=内容变了未发布 / PENDING=构建了未发布；详见 docs/runbooks/20261030-kb-drift-monitor-and-release-chain.md
 
 # 知识库：新题库入库流程（4 阶段；详见 kb-update-workflow skill）
 python scripts/ingest_source.py knowledge-base/raw/<new>.docx
@@ -288,16 +292,16 @@ cd backend && pip install -r requirements.txt
 - 关键词数组用于离线检索，至少 3 个
 - 不确定的答案宁可不录，不要编造
 - **每条 QA 必须有 `indicators` 字段**（关联 `indicator_catalog.json` 中的 F/H 编号）；程序/抽样/入户技巧等非指标类条目用 `_indicators_topic` 标注（详见 ADR 0008）
-- 制度变更后走 `migration_map.json` 同步，**不要手工改 indicators**（详见 `知识库更新与制度更新方法.md`）
+- 制度变更后走 `migration_map.json` 同步，**不要手工改 indicators**；`added[].module` 可选指定目录，validation error 必须以非零退出（详见 `知识库更新与制度更新方法.md`）
 - **实操约定**：凡贵阳调查队自定义的填报规范（在实际工作中总结、制度原文未明文的规则），一律在 `source` 字段标注"贵阳调查队填报规范指引・XXX（制度依据：YYY 结合 实际判断）"，用于区分制度原文条目和自建指引。示例见 `knowledge-base/qa/faq.json` id=355（大学生家庭登记规则）。
 
 **Corner case 处理流程**：遇到「KB 命中但答得不准」或「fallback 兜底」时：
 1. 查 `knowledge-base/raw/markdown/` 对应章节原文
 2. 按场景拆成独立条目（每条聚焦一个 corner case）
-3. 跑 `python scripts/validate_faq.py`（字段完整性）+ `python scripts/build_bm25.py --full`（索引重建）
+3. 跑 `python scripts/validate_faq.py`（字段完整性）+ `python scripts/rebuild_all.py --incremental`（仅 QA 变更用增量；制度 / Markdown 变更必须全量）
 4. 在 `eval_set.json` 加 eval 锁定（`must_contain_any` 列表任一命中 → 硬指标；`should_not_contain` 拦截典型错误措辞；多轮场景可配 `history` 字段）。**断言必须写在「结论句」层面**：`run_eval.py` 是纯子串匹配、无文本归一化，同一结论要覆盖不同句式与引号（如「就业身份选/填/为 X」× 直引号/全角引号），否则模型换个说法就被误判成缺失
 
-**每年 12 月初**：用 `git diff` 对比新旧《劳动力调查制度》文档，列出可能受影响的 KB 条目，业务人员 + 开发人员 review。**优先走 `regulations-migrate` skill**（`.codex/skills/regulations-migrate/`），整条链路标准化。
+**每年 12 月初**：用 `git diff` 对比新旧《劳动力调查制度》文档，列出可能受影响的 KB 条目，业务人员 + 开发人员 review。**优先走 `regulations-migrate` skill**（`.codex/skills/regulations-migrate/`），新版 Markdown 放 `knowledge-base/raw/markdown/<YYYY>/`；旧版保留但不入索引，`rebuild_all.py` 自动选最新制度（同年份 `定稿` > `修订转换`）。
 
 ## 月度测验业务约定
 
@@ -335,6 +339,6 @@ cd backend && pip install -r requirements.txt
 python scripts/migrate_whitelist_rbac.py --dry-run  # 迁移 dry-run 输出 diff
 python scripts/migrate_whitelist_rbac.py --apply    # 迁移（先备份）
 # 数据维护：知识库一站式重建（推荐日常使用）
-# 从 faq.json + 4 个 markdown 源文件重建 Chroma + BM25 索引，避免漏跑
+# 从 faq.json + 选定 Markdown 源（最新年度制度 + 其它源）重建 Chroma + BM25，避免漏跑
 python scripts/rebuild_all.py                    # 全量重建
 python scripts/rebuild_all.py --incremental      # 增量更新

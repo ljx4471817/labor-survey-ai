@@ -12,7 +12,7 @@ description: >
 
 # 制度变更迁移 — Annual Knowledge-Base Sync
 
-> Skill for **D:\code\labor-survey-ai**. Project-specific. Project root must be
+> Skill for **D:\code_codex\labor-survey-ai**. Project-specific. Project root must be
 > that path. The full machinery (`migrate_indicators.py`, `validate_faq.py`,
 > `build_bm25.py`, `run_eval.py`, `indicator_catalog.json`) already exists —
 > this skill is the **operator** that drives it.
@@ -23,10 +23,12 @@ description: >
 
 调用时需提供一个目录路径，里面放着新版制度的 markdown 文件（命名约定见下）。
 
-文件命名约定（任选其一即可，skill 会按优先级匹配）：
+文件命名约定（任选其一即可；新版通常放 `knowledge-base/raw/markdown/<YYYY>/` 子目录）：
 - `劳动力调查制度（YYYY年定期报表）-定稿.md`
 - `劳动力调查制度（YYYY）-*.md`
 - 目录里**唯一**的 `.md` 文件（兜底）
+
+同年份存在多个制度文件时，`rebuild_all.py` 按 `定稿` > `修订转换` > 路径排序选 canonical 文件；旧版保留在磁盘但不入索引。
 
 如果目录里没有 markdown，明确报错退出，不要猜。
 
@@ -54,6 +56,7 @@ description: >
    - **兜底**：正则匹配行首 `\s*([FH]\d+(?:\.\d+)?)\s*[.、:：]?\s*(.+)`，把所有疑似指标都抓出来，再让人工确认
 4. 用 `INDICATOR_RE = re.compile(r'(?<![A-Za-z])[FH]\d+(?:\.\d+)?')` 辅助识别代码（项目原有约定，避免 `F10` 误匹配 `XF10`）
 5. 把提取结果打印成表格让用户确认（**不要默默用，要让用户核对**）
+6. 若新版 Markdown 不含 F/H 代码，按新版问卷题号与当前 `indicator_catalog.json` 对齐，仍然必须让用户确认映射，不能静默推断
 
 ### 第二步：与现有 catalog 对比 → 生成 diff
 
@@ -84,7 +87,7 @@ description: >
 - `date`: 变更日期
 - `renamed`: 旧→新映射，纯位移场景
 - `removed`: 整条取消的指标
-- `added`: 新增指标，附带 description 和 type
+- `added`: 新增指标，附带 description 和 type；`module` 可选，用于指定目录，默认 `工作情况`
 
 ### 第四步：跑迁移脚本（dry-run → write）
 
@@ -102,16 +105,16 @@ dry-run 报告关键字段：
 - `Body text fixes`: 正文里指标代码被 regex 替换的次数
 - `Validation errors`: 不在 catalog 里的指标代码（多半是 migration_map 写错了）
 
-**如果 dry-run 出现 Validation errors，停下来让用户修，不要继续。**
+**如果 dry-run 出现 Validation errors，停下来让用户修，不要继续；脚本此时返回非零退出码。**
 
-### 第五步：校验 + 重建 BM25 索引
+### 第五步：校验 + 全量重建索引
 
 ```bash
 python scripts/validate_faq.py
-python scripts/build_bm25.py --full
+python scripts/rebuild_all.py
 ```
 
-预期：`validate_faq.py` 通过（0 errors）；`build_bm25.py --full` 报告 N 条新索引（与 faq.json 总数一致）。
+预期：`validate_faq.py` 0 errors；`rebuild_all.py` 全量重建后，Chroma/BM25 的 QA 数等于 `faq.json` 条数、chunk 数等于 `chunks.jsonl` 条数，并且只使用最新年度制度源。
 
 ### 第六步：全量回归（确认未退化）
 
@@ -127,7 +130,7 @@ python scripts/run_eval.py --phone 13985000001
 
 （实际手机号查 `backend/data/whitelist.db`，从第一条取即可。）
 
-预期：102/102 = 100%。任何 fail 都要停下来分析。
+预期：`eval_set.json` 当前全量题数 100%。任何 fail 都要停下来分析。
 
 ### 第七步：清理 `_indicators_removed` 条目
 
@@ -138,11 +141,11 @@ python scripts/run_eval.py --phone 13985000001
 
 让用户在这三选项里逐条决定，AI 不要自动删。
 
-### 第八步（提醒）：重建制度文档 chunk
+### 第八步（可选）：单文件 chunk 调试
 
-> 此步骤不自动执行——由用户决定是否、何时做。
+> `rebuild_all.py` 已在第五步统一重建 QA + chunk；本步骤只用于不希望跑全量时的单文件调试。
 
-QA 侧迁移完成后，如需将新版制度文档全文入库为检索 chunk，请独立运行：
+仅在需要单独调试某个 Markdown 文件时运行：
 
 ```bash
 python scripts/build_chunks.py --input <新制度md路径> --full
@@ -150,7 +153,7 @@ python scripts/build_bm25.py --full
 python scripts/run_eval.py --phone <phone>
 ```
 
-chunk 和 QA 完全解耦：chunk 入库不影响 QA 检索，QA 迁移也不动 chunk。制度变更后 chunk 必须 `--full` 全量重建（内容全变了，无增量迁移场景）。
+`build_chunks.py` 只操作 `doc_type=chunk`，但与 QA 共用 collection；制度变更后的正式链路以第五步 `rebuild_all.py` 全量重建为准，避免漏选最新制度源。
 
 ## 红线（与项目 AGENTS.md 一致）
 
@@ -166,8 +169,8 @@ chunk 和 QA 完全解耦：chunk 入库不影响 QA 检索，QA 迁移也不动
 
 1. `indicator_catalog.json` 反映新版指标列表
 2. `validate_faq.py` 0 errors
-3. `build_bm25.py --full` 报告的索引条目数 = faq.json 总数
-4. `run_eval.py` 102/102 = 100%
+3. `rebuild_all.py` 重建后 QA 数 = `faq.json` 总数、chunk 数 = `chunks.jsonl` 总数
+4. `run_eval.py` 对 `eval_set.json` 当前全量题数达到 100%
 
 ## 失败处理
 
@@ -181,7 +184,7 @@ chunk 和 QA 完全解耦：chunk 入库不影响 QA 检索，QA 迁移也不动
 ## 调取方式
 
 用户提供一个新制度文档所在目录的路径即可，例如：
-- "制度变更，文档在 `D:\code\labor-survey-ai\knowledge-base\raw\markdown\2027\`"
+- "制度变更，文档在 `D:\code_codex\labor-survey-ai\knowledge-base\raw\markdown\2027\`"
 - "对齐 2027 年新制度，文档已经放到 `D:/docs/2027-system/`"
 
 skill 启动后**先把整个流程的计划打印给用户看**，再开始第一步。每一步执行后简短汇报"这一步做了什么、产出什么、下一步做什么"，不要堆到最后再说。

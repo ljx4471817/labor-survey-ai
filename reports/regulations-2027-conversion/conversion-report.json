@@ -1,0 +1,63 @@
+{
+  "source": "C:\\Users\\Administrator\\Desktop\\劳动力调查制度（2027）_修订模式 (1).doc",
+  "source_bytes": 660992,
+  "word_version": "12.0",
+  "before_revisions": 711,
+  "before_comments": 0,
+  "after_revisions": 0,
+  "after_comments": 0,
+  "pages": 47,
+  "words": 27016,
+  "paragraphs": 2064,
+  "tables": 10,
+  "output_docx": "D:\\code_codex\\labor-survey-ai\\reports\\regulations-2027-conversion\\劳动力调查制度（2027）_修订模式_最终稿.docx",
+  "output_html": "D:\\code_codex\\labor-survey-ai\\reports\\regulations-2027-conversion\\劳动力调查制度（2027）_修订模式_最终稿.html",
+  "conversion_time": "2026-11-04T13:44:52",
+  "revision_policy": "final_text_accept_all_revisions_comments_removed",
+  "markdown_validation": {
+    "markdown": "D:\\code_codex\\labor-survey-ai\\knowledge-base\\raw\\markdown\\2027\\劳动力调查制度（2027年定期报表）-修订转换.md",
+    "bytes": 39348,
+    "chars": 15820,
+    "lines": 268,
+    "f_h_code_occurrences": 0,
+    "f_h_unique_codes": 0,
+    "unique_codes": []
+  },
+  "conversion_qc": {
+    "source": "C:\\Users\\Administrator\\Desktop\\劳动力调查制度（2027）_修订模式 (1).doc",
+    "source_bytes": 660992,
+    "source_mtime": "2026-11-04T13:31:18",
+    "source_sha256": "94e59e48b49455246428418cdae14173b9b8a7f47528700ac3ea3029b3c479d9",
+    "markdown": "D:\\code_codex\\labor-survey-ai\\knowledge-base\\raw\\markdown\\2027\\劳动力调查制度（2027年定期报表）-修订转换.md",
+    "markdown_bytes": 85406,
+    "markdown_chars": 33632,
+    "markdown_lines": 1174,
+    "replacement_chars": 0,
+    "f_h_code_occurrences": 0,
+    "required_markers_present": {
+      "一、总  说  明": true,
+      "二、调查表式": true,
+      "三、填表说明": true,
+      "四、抽样方案": true,
+      "住户信息": true,
+      "个人信息": true,
+      "工作情况": true,
+      "无工作情况": true,
+      "2027年定期统计报表": true
+    },
+    "required_markers_missing": [],
+    "revision_count": 711,
+    "rejected_state_docx": "reports\\regulations-2027-conversion\\劳动力调查制度（2027）_修订模式_修订前状态.docx",
+    "final_docx": "reports\\regulations-2027-conversion\\劳动力调查制度（2027）_修订模式_最终稿.docx",
+    "checked_at": "2026-11-04T14:02:53"
+  },
+  "markdown_validation_final": {
+    "bytes": 85406,
+    "chars": 33632,
+    "lines": 1174,
+    "replacement_chars": 0,
+    "f_h_code_occurrences": 0
+  },
+  "revision_count": 711,
+  "source_sha256": "94e59e48b49455246428418cdae14173b9b8a7f47528700ac3ea3029b3c479d9"
+}

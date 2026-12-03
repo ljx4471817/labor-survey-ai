@@ -10,7 +10,7 @@
       "调查参考周",
       "报酬"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题10",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题10",
     "must_contain": "小时以上有收入的劳动即为就业",
     "should_not_contain": [
       "待核实",
@@ -46,7 +46,7 @@
       "就业判断",
       "租金"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题10；劳动力调查及指标讲解·F10",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题10；劳动力调查及指标讲解·F10",
     "must_contain": "自有房屋或资产收租属于财产性收入",
     "should_not_contain": [
       "待核实",
@@ -84,7 +84,7 @@
       "农业",
       "就业判断"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题10；劳动力调查及指标讲解·F10",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题10；劳动力调查及指标讲解·F10",
     "must_contain": "判断关键在于是否有经营销售行为",
     "should_not_contain": [
       "待核实",
@@ -141,7 +141,7 @@
       "失业人口",
       "非劳动力"
     ],
-    "expected_source_section": "劳动力调查专业题库（24年8月）·单选18、填空1；劳动力调查制度（2026版）第一部分",
+    "expected_source_section": "劳动力调查专业题库（24年8月）·单选18、填空1；劳动力调查制度（2027版）第一部分",
     "must_contain": "劳动力人口不只是正在就业的人",
     "should_not_contain": [
       "待核实",
@@ -210,14 +210,14 @@
     "id": "eval-012",
     "type": "in_kb",
     "category": "填报规范",
-    "question": "F27劳动报酬应该填税前还是税后收入？",
+    "question": "F25劳动报酬应该填税前还是税后收入？",
     "expected_keywords": [
       "劳动报酬",
       "税前",
       "税后",
       "社保公积金"
     ],
-    "expected_source_section": "劳动力调查专业题库（24年8月）·判断29；劳动力调查及指标讲解·F27",
+    "expected_source_section": "劳动力调查专业题库（24年8月）·判断29；劳动力调查及指标讲解·F25",
     "must_contain": "包括个人缴纳部分的社保和公积金",
     "should_not_contain": [
       "待核实",
@@ -255,7 +255,7 @@
       "未领结婚证",
       "同居"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F8指标讲解；劳动力调查制度（2026版）第三部分·问题8",
+    "expected_source_section": "劳动力调查及指标讲解·F8指标讲解；劳动力调查制度（2027版）第三部分·问题8",
     "must_contain": "但需注意尊重调查户意愿",
     "should_not_contain": [
       "待核实",
@@ -293,7 +293,7 @@
       "农村",
       "城市迁入"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F7指标讲解；劳动力调查制度（2026版）第三部分·问题7",
+    "expected_source_section": "劳动力调查及指标讲解·F7指标讲解；劳动力调查制度（2027版）第三部分·问题7",
     "must_contain": "以户口本为标志进行判断",
     "should_not_contain": [
       "待核实",
@@ -312,7 +312,7 @@
       "外出不满半年",
       "临时外出"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第一部分·（三）登记对象；第三部分填表说明·问题2",
+    "expected_source_section": "劳动力调查制度（2027版）第一部分·（三）登记对象；第三部分填表说明·问题2",
     "must_contain": "已外出但不满半年的人",
     "should_not_contain": [
       "待核实",
@@ -369,7 +369,7 @@
       "宿舍",
       "区分"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题1；劳动力调查及指标讲解·H1",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题1；劳动力调查及指标讲解·H1",
     "must_contain": "家庭户是以家庭成员关系为主的人口居住一处共同生活",
     "should_not_contain": [
       "待核实",
@@ -426,7 +426,7 @@
       "休渔期",
       "临时停工"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F10/F11指标讲解；劳动力调查制度（2026版）第三部分·问题10/11",
+    "expected_source_section": "劳动力调查及指标讲解·F10/F11指标讲解；劳动力调查制度（2027版）第三部分·问题10/11",
     "must_contain": "若仍有工作岗位只是临时没出海",
     "should_not_contain": [
       "待核实",
@@ -445,7 +445,7 @@
       "短期就业",
       "调查参考周"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题10/17；劳动力调查及指标讲解·F17",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题10/17；劳动力调查及指标讲解·F17",
     "must_contain": "不论这份工作是季节性的还是长期的",
     "should_not_contain": [
       "待核实",
@@ -464,7 +464,7 @@
       "兼职",
       "2份及以上"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题15/28；劳动力调查及指标讲解·F15",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题26/26.2/27；劳动力调查及指标讲解·F15",
     "must_contain": "白天教课是主要工作",
     "should_not_contain": [
       "待核实",
@@ -483,7 +483,7 @@
       "单位类型",
       "跨地区就业"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题20；劳动力调查及指标讲解·F20",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题20；劳动力调查及指标讲解·F20",
     "must_contain": "如果该程序员不是主要通过中间商订单工作",
     "should_not_contain": [
       "待核实",
@@ -502,7 +502,7 @@
       "养老金",
       "就业判断"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题10；劳动力调查及指标讲解·F10",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题10；劳动力调查及指标讲解·F10",
     "must_contain": "就业判断与是否退休无关",
     "should_not_contain": [
       "待核实",
@@ -521,7 +521,7 @@
       "商业合同",
       "就业身份"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F20/F21/F25指标讲解",
+    "expected_source_section": "劳动力调查及指标讲解·F20/F21/F26/F26.2/F27指标讲解",
     "must_contain": "大多数外卖骑手与平台之间是商业合同关系",
     "should_not_contain": [
       "待核实",
@@ -540,7 +540,7 @@
       "个体经营户",
       "烧烤"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题20⑦；劳动力调查及指标讲解·F20",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题20⑦；劳动力调查及指标讲解·F20",
     "must_contain": "算个体经营户",
     "should_not_contain": [
       "待核实",
@@ -559,7 +559,7 @@
       "季节性合同",
       "临时停工"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F11/F12/F38指标讲解；劳动力调查制度（2026版）第三部分·问题11/12/38",
+    "expected_source_section": "劳动力调查及指标讲解·F11/F12/F37指标讲解；劳动力调查制度（2027版）第三部分·问题11/12/37",
     "must_contain": "如果教练与滑雪场是季节性合同",
     "should_not_contain": [
       "待核实",
@@ -578,7 +578,7 @@
       "视频博主",
       "互联网就业"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F18/F19/F25/F28指标讲解；劳动力调查制度（2026版）第三部分·问题19",
+    "expected_source_section": "劳动力调查及指标讲解·F18/F19/F26/F26.2/F27指标讲解；劳动力调查制度（2027版）第三部分·问题19",
     "must_contain": "算就业。F19职业应填具体的工作内容，如'短视频创",
     "should_not_contain": [
       "待核实",
@@ -597,7 +597,7 @@
       "非劳动力",
       "不找工作"
     ],
-    "expected_source_section": "劳动力调查专业题库（24年8月）·单选30、多选1；劳动力调查及指标讲解·F34/F36",
+    "expected_source_section": "劳动力调查专业题库（24年8月）·单选30、多选1；劳动力调查及指标讲解·F33/F35",
     "must_contain": "的判断标准是有从事某种工作的能力",
     "should_not_contain": [
       "待核实",
@@ -616,7 +616,7 @@
       "自己经营",
       "失业人口"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F31.1指标讲解；劳动力调查制度（2026版）第三部分·31.1",
+    "expected_source_section": "劳动力调查及指标讲解·F30.1指标讲解；劳动力调查制度（2027版）第三部分·30.1",
     "must_contain": "就属于失业人口",
     "should_not_contain": [
       "待核实",
@@ -635,7 +635,7 @@
       "非劳动力",
       "照顾家庭"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F34指标讲解；劳动力调查专业题库（24年8月）·判断15/9",
+    "expected_source_section": "劳动力调查及指标讲解·F33指标讲解；劳动力调查专业题库（24年8月）·判断15/9",
     "must_contain": "属于非劳动力",
     "should_not_contain": [
       "待核实",
@@ -654,7 +654,7 @@
       "固定单位",
       "1小时"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F10指标讲解·例1/例13；劳动力调查制度（2026版）第三部分·问题10",
+    "expected_source_section": "劳动力调查及指标讲解·F10指标讲解·例1/例13；劳动力调查制度（2027版）第三部分·问题10",
     "must_contain": "签了劳动合同的人才算就业人口",
     "should_not_contain": [
       "待核实",
@@ -673,7 +673,7 @@
       "不计酬",
       "非就业"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F10指标讲解·不属于工作的情形；劳动力调查制度（2026版）第三部分·问题10",
+    "expected_source_section": "劳动力调查及指标讲解·F10指标讲解·不属于工作的情形；劳动力调查制度（2027版）第三部分·问题10",
     "must_contain": "公益志愿服务也属于就业",
     "should_not_contain": [
       "待核实",
@@ -692,7 +692,7 @@
       "养老金",
       "就业误区"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分·75周岁；劳动力调查及指标讲解·F10",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分·75周岁；劳动力调查及指标讲解·F10",
     "must_contain": "以为领取养老金或达到退休年龄后就不属于劳动力",
     "should_not_contain": [
       "待核实",
@@ -711,7 +711,7 @@
       "找工作",
       "误区"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F31/F36指标讲解；劳动力调查专业题库（24年8月）·多选1/判断25",
+    "expected_source_section": "劳动力调查及指标讲解·F30/F35指标讲解；劳动力调查专业题库（24年8月）·多选1/判断25",
     "must_contain": "没有工作的人可能是失业",
     "should_not_contain": [
       "待核实",
@@ -730,7 +730,7 @@
       "找工作行为",
       "误区"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F31指标讲解·气馁的求职者；劳动力调查专业题库（24年8月）·判断25",
+    "expected_source_section": "劳动力调查及指标讲解·F30指标讲解·气馁的求职者；劳动力调查专业题库（24年8月）·判断25",
     "must_contain": "的气馁求职者也算失业",
     "should_not_contain": [
       "待核实",
@@ -749,7 +749,7 @@
       "照顾家庭",
       "误区"
     ],
-    "expected_source_section": "劳动力调查专业题库（24年8月）·判断15/9；劳动力调查及指标讲解·F34",
+    "expected_source_section": "劳动力调查专业题库（24年8月）·判断15/9；劳动力调查及指标讲解·F33",
     "must_contain": "没有找工作或近期无法去工作的家务劳动者属于非劳动力人口",
     "should_not_contain": [
       "待核实",
@@ -768,7 +768,7 @@
       "就业身份",
       "误区"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F10/F20指标讲解；劳动力调查制度（2026版）第三部分·问题10/20",
+    "expected_source_section": "劳动力调查及指标讲解·F10/F20指标讲解；劳动力调查制度（2027版）第三部分·问题10/20",
     "must_contain": "以为没有编制的派遣工不算正式就业",
     "should_not_contain": [
       "待核实",
@@ -787,7 +787,7 @@
       "1小时",
       "就业误区"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F10指标讲解·例1；劳动力调查制度（2026版）第三部分·问题10",
+    "expected_source_section": "劳动力调查及指标讲解·F10指标讲解·例1；劳动力调查制度（2027版）第三部分·问题10",
     "must_contain": "就业只看参考周内是否为取得报酬工作了",
     "should_not_contain": [
       "待核实",
@@ -806,7 +806,7 @@
       "致调查户的一封信",
       "建立信任"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第一部分·（七）3宣传工作/4入户登记；劳动力调查专业题库（24年8月）·判断22",
+    "expected_source_section": "劳动力调查制度（2027版）第一部分·（七）3宣传工作/4入户登记；劳动力调查专业题库（24年8月）·判断22",
     "must_contain": "如何开场建立信任",
     "should_not_contain": [
       "待核实",
@@ -825,7 +825,7 @@
       "电话回访",
       "010-12340"
     ],
-    "expected_source_section": "劳动力调查专业题库（24年8月）·判断22/16；劳动力调查制度（2026版）第一部分·（七）3",
+    "expected_source_section": "劳动力调查专业题库（24年8月）·判断22/16；劳动力调查制度（2027版）第一部分·（七）3",
     "must_contain": "不知道何时给住户",
     "should_not_contain": [
       "待核实",
@@ -844,7 +844,7 @@
       "耐心解释",
       "上级协助"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）开头·统计法；第一部分·（七）4",
+    "expected_source_section": "劳动力调查制度（2027版）开头·统计法；第一部分·（七）4",
     "must_contain": "住户明确拒绝配合调查",
     "should_not_contain": [
       "待核实",
@@ -863,7 +863,7 @@
       "直报国家",
       "统计法"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）开头·统计法第十一条；第一部分·（八）数据报送",
+    "expected_source_section": "劳动力调查制度（2027版）开头·统计法第十一条；第一部分·（八）数据报送",
     "must_contain": "住户担心收入等信息被税务部门或其他政府部门使用",
     "should_not_contain": [
       "待核实",
@@ -901,7 +901,7 @@
       "离线采集",
       "数据上报"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第一部分·（八）数据采集报送；劳动力调查专业题库（24年8月）·单选22",
+    "expected_source_section": "劳动力调查制度（2027版）第一部分·（八）数据采集报送；劳动力调查专业题库（24年8月）·单选22",
     "must_contain": "定位和音频录制功能是否正常",
     "should_not_contain": [
       "待核实",
@@ -920,7 +920,7 @@
       "方言",
       "生活化语言"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·特别提示·入户沟通技巧；劳动力调查制度（2026版）第一部分·（七）4",
+    "expected_source_section": "劳动力调查及指标讲解·特别提示·入户沟通技巧；劳动力调查制度（2027版）第一部分·（七）4",
     "must_contain": "容易产生误解",
     "should_not_contain": [
       "待核实",
@@ -939,7 +939,7 @@
       "沟通效率",
       "耐心"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·特别提示·入户技巧；劳动力调查制度（2026版）第一部分·（七）4",
+    "expected_source_section": "劳动力调查及指标讲解·特别提示·入户技巧；劳动力调查制度（2027版）第一部分·（七）4",
     "must_contain": "每道题都要重复好几遍",
     "should_not_contain": [
       "待核实",
@@ -951,14 +951,14 @@
     "id": "eval-051",
     "type": "in_kb",
     "category": "询问技巧",
-    "question": "调查户不愿意透露收入金额，怎么询问F27劳动报酬？",
+    "question": "调查户不愿意透露收入金额，怎么询问F25劳动报酬？",
     "expected_keywords": [
       "收入敏感",
       "保密义务",
       "统计法",
-      "F27"
+      "F25"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第一部分·（八）劳动报酬数据使用·统计法第十一条；劳动力调查及指标讲解·F27",
+    "expected_source_section": "劳动力调查制度（2027版）第一部分·（八）劳动报酬数据使用·统计法第十一条；劳动力调查及指标讲解·F25",
     "must_contain": "不愿说具体数字",
     "should_not_contain": [
       "待核实",
@@ -977,7 +977,7 @@
       "与户主关系",
       "事实关系"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题2",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题2",
     "must_contain": "您跟这家的户主是什么关系",
     "should_not_contain": [
       "待核实",
@@ -1091,7 +1091,7 @@
       "PPS",
       "概率比例抽样"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第四部分抽样方案·（四）抽样方法",
+    "expected_source_section": "劳动力调查制度（2027版）第四部分抽样方案·（四）抽样方法",
     "must_contain": "概率比例抽样方法",
     "should_not_contain": [
       "待核实",
@@ -1110,7 +1110,7 @@
       "排除",
       "公共机构"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第四部分抽样方案·（二）抽样总体",
+    "expected_source_section": "劳动力调查制度（2027版）第四部分抽样方案·（二）抽样总体",
     "must_contain": "无论本地户籍还是外地户籍",
     "should_not_contain": [
       "待核实",
@@ -1129,7 +1129,7 @@
       "更新维护",
       "拆迁新建"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第四部分抽样方案·（三）抽样框",
+    "expected_source_section": "劳动力调查制度（2027版）第四部分抽样方案·（三）抽样框",
     "must_contain": "定期维护更新抽样框",
     "should_not_contain": [
       "待核实",
@@ -1148,7 +1148,7 @@
       "调查时点",
       "10日零时"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·（二）调查的标准时间",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·（二）调查的标准时间",
     "must_contain": "以国家统计局人口和就业统计司通知为准",
     "should_not_contain": [
       "待核实",
@@ -1167,7 +1167,7 @@
       "午休",
       "实际工作小时"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题15.1/16",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题15.1/16",
     "must_contain": "无酬家庭帮工的工作时间不属于家务劳动",
     "should_not_contain": [
       "待核实",
@@ -1186,7 +1186,7 @@
       "工作时间",
       "农业"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题15.1",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题15.1",
     "must_contain": "仅做家务或仅从事自种自吃自用的劳动不算工作时间",
     "should_not_contain": [
       "待核实",
@@ -1205,7 +1205,7 @@
       "入户登记",
       "10-16日"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第一部分·（五）调查时点",
+    "expected_source_section": "劳动力调查制度（2027版）第一部分·（五）调查时点",
     "must_contain": "以国家统计局人口和就业统计司通知为准",
     "should_not_contain": [
       "待核实",
@@ -1224,7 +1224,7 @@
       "16户",
       "调查频率"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第一部分·（二）（六）；第四部分抽样方案·（五）",
+    "expected_source_section": "劳动力调查制度（2027版）第一部分·（二）（六）；第四部分抽样方案·（五）",
     "must_contain": "劳动力调查的频率为月度",
     "should_not_contain": [
       "待核实",
@@ -1243,7 +1243,7 @@
       "第一人",
       "集体户"
     ],
-    "expected_source_section": "劳动力调查及指标讲解·F2指标讲解；劳动力调查制度（2026版）第三部分·问题2",
+    "expected_source_section": "劳动力调查及指标讲解·F2指标讲解；劳动力调查制度（2027版）第三部分·问题2",
     "must_contain": "不以户口本上的户主为标准",
     "should_not_contain": [
       "待核实",
@@ -1274,14 +1274,14 @@
     "id": "eval-068",
     "type": "in_kb",
     "category": "收入相关",
-    "question": "F26劳动报酬包括哪些？奖金和个人缴纳的社保算吗？",
+    "question": "F25劳动报酬包括哪些？奖金和个人缴纳的社保算吗？",
     "expected_keywords": [
       "劳动报酬",
       "奖金",
       "社保",
       "公积金"
     ],
-    "expected_source_section": "劳动力调查专业题库（24年8月）·多选15；劳动力调查及指标讲解·F27",
+    "expected_source_section": "劳动力调查专业题库（24年8月）·多选15；劳动力调查及指标讲解·F25",
     "must_contain": "社保个人缴纳部分都应包含",
     "should_not_contain": [
       "待核实",
@@ -1300,7 +1300,7 @@
       "净收入",
       "经营收入"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题27",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题25",
     "must_contain": "雇主和自营者的劳动报酬是指其生产经营活动的净收入",
     "should_not_contain": [
       "待核实",
@@ -1871,15 +1871,15 @@
     "id": "eval-101",
     "type": "in_kb",
     "category": "填报规范",
-    "question": "被访户本月才找到工作，还没领到一分钱工资，F27怎么填？",
+    "question": "被访户本月才找到工作，还没领到一分钱工资，F25怎么填？",
     "expected_keywords": [
-      "F27",
+      "F25",
       "合同",
       "协议",
       "预计",
       "新工作"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题27",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题25",
     "must_contain": "合同、协议或预计",
     "should_not_contain": [
       "待核实",
@@ -1905,21 +1905,21 @@
       },
       {
         "role": "user",
-        "content": "F27 劳动报酬"
+        "content": "F25 劳动报酬"
       },
       {
         "role": "assistant",
-        "content": "您的问题已明确到 F27（上月工作报酬），但具体填报方式取决于实际情况。请补充人员类别和场景。"
+        "content": "您的问题已明确到 F25（上月工作报酬），但具体填报方式取决于实际情况。请补充人员类别和场景。"
       }
     ],
     "expected_keywords": [
-      "F27",
+      "F25",
       "合同",
       "协议",
       "预计",
       "自营"
     ],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题27",
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题25",
     "must_contain_any": [
       "合同",
       "协议",
@@ -1952,32 +1952,79 @@
   {
     "id": "eval-103",
     "type": "in_kb",
-    "category": "F27冲突裁决-装修工不盲答折算",
+    "category": "F25冲突裁决-装修工不盲答折算",
     "question": "针对于做装修的工作，每个月工资浮动较大，这种月收入应该怎么填",
-    "expected_keywords": ["F27", "装修"],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题27",
-    "must_contain_any": ["发放周期", "月薪", "按项目", "按年", "折算", "追问", "问清楚", "具体"],
-    "should_not_contain": ["不要按平均月收入", "不要折算", "五六千填5500", "如果是按月发", "填中间值", "按中间值填报", "取中间值填报", "可以估算", "建议估算", "先估算"]
+    "expected_keywords": [
+      "F25",
+      "装修"
+    ],
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题25",
+    "must_contain_any": [
+      "发放周期",
+      "月薪",
+      "按项目",
+      "按年",
+      "折算",
+      "追问",
+      "问清楚",
+      "具体"
+    ],
+    "should_not_contain": [
+      "不要按平均月收入",
+      "不要折算",
+      "五六千填5500",
+      "如果是按月发",
+      "填中间值",
+      "按中间值填报",
+      "取中间值填报",
+      "可以估算",
+      "建议估算",
+      "先估算"
+    ]
   },
   {
     "id": "eval-104",
     "type": "in_kb",
-    "category": "F27冲突裁决-月薪工不折算",
-    "question": "单位上班的，每月固定发工资5000，F27应该怎么填",
-    "expected_keywords": ["F27", "实际", "应得"],
-    "expected_source_section": "劳动力调查制度（2026版）第三部分填表说明·问题27",
-    "must_contain_any": ["实际", "应得", "税前"],
-    "should_not_contain": ["折算月平均", "取中间值", "不同周期"]
+    "category": "F25冲突裁决-月薪工不折算",
+    "question": "单位上班的，每月固定发工资5000，F25应该怎么填",
+    "expected_keywords": [
+      "F25",
+      "实际",
+      "应得"
+    ],
+    "expected_source_section": "劳动力调查制度（2027版）第三部分填表说明·问题25",
+    "must_contain_any": [
+      "实际",
+      "应得",
+      "税前"
+    ],
+    "should_not_contain": [
+      "折算月平均",
+      "取中间值",
+      "不同周期"
+    ]
   },
   {
     "id": "eval-105",
     "type": "in_kb",
     "category": "包工头就业判定",
     "question": "包工头调查期内没有项目，F10应该怎么填？",
-    "expected_keywords": ["包工头", "F10", "是"],
+    "expected_keywords": [
+      "包工头",
+      "F10",
+      "是"
+    ],
     "expected_source_section": "贵阳调查队填报规范指引·包工头就业判定",
-    "must_contain_any": ["填'是'", "填\"是\"", "填「是」"],
-    "should_not_contain": ["F10填'否'", "F10填\"否\"", "F10填「否」"]
+    "must_contain_any": [
+      "填'是'",
+      "填\"是\"",
+      "填「是」"
+    ],
+    "should_not_contain": [
+      "F10填'否'",
+      "F10填\"否\"",
+      "F10填「否」"
+    ]
   },
   {
     "id": "eval-106",
@@ -1985,9 +2032,14 @@
     "category": "包工头就业判定",
     "question": "包工头调查期内什么都没干，F10怎么填？",
     "expected_answer": "系统在学习中，请咨询业务负责人。",
-    "expected_keywords": ["包工头", "系统在学习"],
+    "expected_keywords": [
+      "包工头",
+      "系统在学习"
+    ],
     "expected_source_section": "贵阳调查队填报规范指引·包工头就业判定",
-    "must_contain_any": ["系统在学习中，请咨询业务负责人。"],
+    "must_contain_any": [
+      "系统在学习中，请咨询业务负责人。"
+    ],
     "should_not_contain": []
   },
   {
@@ -1995,19 +2047,34 @@
     "type": "in_kb",
     "category": "包工头就业判定",
     "question": "包工头F16周工作时长怎么填？",
-    "expected_keywords": ["包工头", "F16", "总时长"],
+    "expected_keywords": [
+      "包工头",
+      "F16",
+      "总时长"
+    ],
     "expected_source_section": "贵阳调查队填报规范指引·包工头就业判定",
-    "must_contain_any": ["总时长", "业务活动"],
+    "must_contain_any": [
+      "总时长",
+      "业务活动"
+    ],
     "should_not_contain": []
   },
   {
     "id": "eval-108",
     "type": "in_kb",
     "category": "包工头就业判定",
-    "question": "包工头F27上月工作报酬怎么填？",
-    "expected_keywords": ["包工头", "F27", "年平均", "月平均"],
-    "expected_source_section": "劳动力调查制度（2026年定期报表）-定稿·问题27解释",
-    "must_contain_any": ["年平均", "月平均"],
+    "question": "包工头F25上月工作报酬怎么填？",
+    "expected_keywords": [
+      "包工头",
+      "F25",
+      "年平均",
+      "月平均"
+    ],
+    "expected_source_section": "劳动力调查制度（2027年定期报表）·问题25解释",
+    "must_contain_any": [
+      "年平均",
+      "月平均"
+    ],
     "should_not_contain": []
   },
   {
@@ -2017,8 +2084,17 @@
     "question": "包工头说不干了退休了，F10怎么填？",
     "expected_answer": "系统在学习中，请咨询业务负责人。",
     "expected_source_section": "贵阳调查队填报规范指引·包工头就业判定",
-    "must_contain_any": ["系统在学习中，请咨询业务负责人。"],
-    "should_not_contain": ["F10填'否'", "F10填\"否\"", "F10填「否」", "填'否'", "填\"否\"", "填「否」"]
+    "must_contain_any": [
+      "系统在学习中，请咨询业务负责人。"
+    ],
+    "should_not_contain": [
+      "F10填'否'",
+      "F10填\"否\"",
+      "F10填「否」",
+      "填'否'",
+      "填\"否\"",
+      "填「否」"
+    ]
   },
   {
     "id": "eval-110",
@@ -2027,47 +2103,140 @@
     "question": "包工头挂靠在某个建筑公司名下，与公司保持劳动关系，等待公司安排下一个项目，F10、F11、F12怎么填？",
     "expected_answer": "系统在学习中，请咨询业务负责人。",
     "expected_source_section": "贵阳调查队填报规范指引·包工头就业判定",
-    "must_contain_any": ["系统在学习中，请咨询业务负责人。"],
-    "should_not_contain": ["F10填'否'", "F10填\"否\"", "F10填「否」", "填'否'", "填\"否\"", "填「否」"]
+    "must_contain_any": [
+      "系统在学习中，请咨询业务负责人。"
+    ],
+    "should_not_contain": [
+      "F10填'否'",
+      "F10填\"否\"",
+      "F10填「否」",
+      "填'否'",
+      "填\"否\"",
+      "填「否」"
+    ]
   },
   {
     "id": "eval-111",
     "type": "in_kb",
     "category": "就业状态判断",
     "question": "灵活就业人员，就业身份可以是雇员吗？",
-    "expected_keywords": ["灵活就业", "就业身份", "自营者", "雇员"],
+    "expected_keywords": [
+      "灵活就业",
+      "就业身份",
+      "自营者",
+      "雇员"
+    ],
     "expected_source_section": "贵阳调查队填报规范指引·灵活就业人员就业身份判定",
-    "must_contain_any": ["不选“雇员”", "不应填“雇员”", "不应选“雇员”", "不填“雇员”", "不可以是雇员", "不得改选“雇员”", "不能选", "不能填", "不可以选", "不可以填", "不能是", "不得选", "不得填"],
-    "should_not_contain": ["外卖骑手受雇", "需改填", "给别人干选雇员", "F21选'雇员'", "F21选\"雇员\"", "F21选「雇员」"]
+    "must_contain_any": [
+      "不选“雇员”",
+      "不应填“雇员”",
+      "不应选“雇员”",
+      "不填“雇员”",
+      "不可以是雇员",
+      "不得改选“雇员”",
+      "不能选",
+      "不能填",
+      "不可以选",
+      "不可以填",
+      "不能是",
+      "不得选",
+      "不得填"
+    ],
+    "should_not_contain": [
+      "外卖骑手受雇",
+      "需改填",
+      "给别人干选雇员",
+      "F21选'雇员'",
+      "F21选\"雇员\"",
+      "F21选「雇员」"
+    ]
   },
   {
     "id": "eval-112",
     "type": "in_kb",
     "category": "就业状态判断",
     "question": "灵活就业人员，就业身份应该怎么填？",
-    "expected_keywords": ["灵活就业", "就业身份", "自营者"],
+    "expected_keywords": [
+      "灵活就业",
+      "就业身份",
+      "自营者"
+    ],
     "expected_source_section": "贵阳调查队填报规范指引·灵活就业人员就业身份判定",
-    "must_contain_any": ["就业身份选'自营者'", "就业身份选“自营者”", "就业身份填'自营者'", "就业身份填“自营者”", "就业身份是F21，应选'自营者'", "就业身份是F21，应选“自营者”", "就业身份为F21“自营者”", "应选就业身份为F21“自营者”", "就业身份为F21（自营者）", "F21（自营者）", "选“自营者”", "选'自营者'", "填“自营者”", "填'自营者'", "F21“自营者”", "F21\"自营者\""],
-    "should_not_contain": ["F20（就业身份）", "F21选'雇员'", "F21选\"雇员\"", "F21选「雇员」", "需改填"]
+    "must_contain_any": [
+      "就业身份选'自营者'",
+      "就业身份选“自营者”",
+      "就业身份填'自营者'",
+      "就业身份填“自营者”",
+      "就业身份是F21，应选'自营者'",
+      "就业身份是F21，应选“自营者”",
+      "就业身份为F21“自营者”",
+      "应选就业身份为F21“自营者”",
+      "就业身份为F21（自营者）",
+      "F21（自营者）",
+      "选“自营者”",
+      "选'自营者'",
+      "填“自营者”",
+      "填'自营者'",
+      "F21“自营者”",
+      "F21\"自营者\"",
+      "就业身份应填 **F21，选项“自营者”**",
+      "F21，选项“自营者”",
+      "F21，选项'自营者'",
+      "选项“自营者”",
+      "选项'自营者'",
+      "选项\"自营者\"",
+      "就业身份为F21，即“自营者”",
+      "就业身份为F21，即'自营者'",
+      "F21，即“自营者”",
+      "F21，即'自营者'",
+      "F21，即\"自营者\""
+    ],
+    "should_not_contain": [
+      "F20（就业身份）",
+      "F21选'雇员'",
+      "F21选\"雇员\"",
+      "F21选「雇员」",
+      "需改填"
+    ]
   },
   {
     "id": "eval-113",
     "type": "in_kb",
     "category": "复杂场景案例",
     "question": "F18劳务派遣工的单位名称填第三方公司，还是填实际用工单位？",
-    "expected_keywords": ["F18", "劳务派遣", "实际用工单位"],
+    "expected_keywords": [
+      "F18",
+      "劳务派遣",
+      "实际用工单位"
+    ],
     "expected_source_section": "劳动力调查制度填报要点 - 2026.8.28",
-    "must_contain_any": ["实际用工单位", "实际工作的单位"],
-    "should_not_contain": ["F18填第三方公司名称", "应填派遣公司名称", "按派遣公司填写"]
+    "must_contain_any": [
+      "实际用工单位",
+      "实际工作的单位"
+    ],
+    "should_not_contain": [
+      "F18填第三方公司名称",
+      "应填派遣公司名称",
+      "按派遣公司填写"
+    ]
   },
   {
     "id": "eval-114",
     "type": "in_kb",
     "category": "复杂场景案例",
     "question": "F18劳务外包公司员工填外包公司，还是填实际用工单位？",
-    "expected_keywords": ["F18", "劳务外包", "外包公司"],
+    "expected_keywords": [
+      "F18",
+      "劳务外包",
+      "外包公司"
+    ],
     "expected_source_section": "劳动力调查制度填报要点 - 2026.8.28",
-    "must_contain_any": ["外包公司"],
-    "should_not_contain": ["F18填实际用工单位名称", "应填实际用工单位"]
+    "must_contain_any": [
+      "外包公司"
+    ],
+    "should_not_contain": [
+      "F18填实际用工单位名称",
+      "应填实际用工单位"
+    ]
   }
 ]

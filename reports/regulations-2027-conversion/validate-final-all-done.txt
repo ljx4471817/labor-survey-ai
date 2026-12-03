@@ -1,0 +1,66 @@
+
+=== faq.json 验证报告 ===
+文件: D:\code_codex\labor-survey-ai\knowledge-base\qa\faq.json
+总条数: 432
+错误数: 0
+警告数: 144
+
+按问题类型统计:
+  question_no_question_mark: 90
+  answer_too_long: 51
+  id_gap: 3
+
+详细问题（前 50 条）:
+  [warning] question_no_question_mark id=304: question 缺少问号
+  [warning] question_no_question_mark id=305: question 缺少问号
+  [warning] question_no_question_mark id=307: question 缺少问号
+  [warning] question_no_question_mark id=309: question 缺少问号
+  [warning] question_no_question_mark id=310: question 缺少问号
+  [warning] question_no_question_mark id=311: question 缺少问号
+  [warning] question_no_question_mark id=313: question 缺少问号
+  [warning] question_no_question_mark id=316: question 缺少问号
+  [warning] question_no_question_mark id=320: question 缺少问号
+  [warning] question_no_question_mark id=322: question 缺少问号
+  [warning] question_no_question_mark id=323: question 缺少问号
+  [warning] question_no_question_mark id=324: question 缺少问号
+  [warning] question_no_question_mark id=325: question 缺少问号
+  [warning] question_no_question_mark id=326: question 缺少问号
+  [warning] question_no_question_mark id=327: question 缺少问号
+  [warning] question_no_question_mark id=328: question 缺少问号
+  [warning] question_no_question_mark id=329: question 缺少问号
+  [warning] question_no_question_mark id=330: question 缺少问号
+  [warning] question_no_question_mark id=331: question 缺少问号
+  [warning] question_no_question_mark id=333: question 缺少问号
+  [warning] question_no_question_mark id=334: question 缺少问号
+  [warning] question_no_question_mark id=354: question 缺少问号
+  [warning] answer_too_long id=358: answer 长度 2130 > 400
+  [warning] question_no_question_mark id=361: question 缺少问号
+  [warning] question_no_question_mark id=362: question 缺少问号
+  [warning] question_no_question_mark id=363: question 缺少问号
+  [warning] question_no_question_mark id=364: question 缺少问号
+  [warning] question_no_question_mark id=365: question 缺少问号
+  [warning] question_no_question_mark id=366: question 缺少问号
+  [warning] answer_too_long id=366: answer 长度 1075 > 400
+  [warning] question_no_question_mark id=367: question 缺少问号
+  [warning] answer_too_long id=367: answer 长度 426 > 400
+  [warning] question_no_question_mark id=368: question 缺少问号
+  [warning] answer_too_long id=368: answer 长度 582 > 400
+  [warning] question_no_question_mark id=369: question 缺少问号
+  [warning] answer_too_long id=369: answer 长度 559 > 400
+  [warning] question_no_question_mark id=370: question 缺少问号
+  [warning] question_no_question_mark id=371: question 缺少问号
+  [warning] answer_too_long id=371: answer 长度 508 > 400
+  [warning] question_no_question_mark id=372: question 缺少问号
+  [warning] question_no_question_mark id=373: question 缺少问号
+  [warning] question_no_question_mark id=374: question 缺少问号
+  [warning] answer_too_long id=374: answer 长度 755 > 400
+  [warning] question_no_question_mark id=375: question 缺少问号
+  [warning] question_no_question_mark id=376: question 缺少问号
+  [warning] answer_too_long id=376: answer 长度 563 > 400
+  [warning] question_no_question_mark id=377: question 缺少问号
+  [warning] question_no_question_mark id=378: question 缺少问号
+  [warning] answer_too_long id=378: answer 长度 435 > 400
+  [warning] question_no_question_mark id=379: question 缺少问号
+  ... 还有 94 条未显示
+
+[OK] 验证通过

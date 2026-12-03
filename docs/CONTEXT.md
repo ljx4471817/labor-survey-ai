@@ -9,7 +9,7 @@
 |------|------|------|
 | 辅助调查员 | 国家统计局贵阳调查队系统内的调查员，本系统的主要用户 | `whitelist_db.user.name` + `phone` |
 | 调查户 | 被调查的家庭户/住户，是制度文档的对象 | 仅在 KB 与制度文档中出现，后端无显式字段 |
-| 制度 | 《劳动力调查制度》年度定稿，国家统计局发布 | `knowledge-base/raw/markdown/劳动力调查制度（YYYY年定期报表）-定稿.md` |
+| 制度 | 《劳动力调查制度》年度定稿，国家统计局发布；新版放年份子目录，`rebuild_all.py` 按最新年份选择，同年份优先 `定稿`、其次 `修订转换` | `knowledge-base/raw/markdown/<YYYY>/劳动力调查制度（YYYY年定期报表）-*.md` |
 | 调查周期 | 通常是月度调查 | 仅在 KB `source` 字段和制度文档章节中出现 |
 | 参考周 | 调查时点前一周，作为就业状态判定的时间窗口 | KB 与制度文档，后端无显式字段 |
 | 包工头 | 自行组织工人承接建筑工程、自负盈亏的个人承包者；总队口径下只要仍在从事包工头工作即视为就业，无论参考周内是否有在建项目。可能建议 F10「否」的负面场景统一走固定兜底话术，不做自动判定（详见 ADR 0023、0024） | KB 条目 429-434、ADR 0023、0024 |
@@ -18,11 +18,11 @@
 
 | 概念 | 定义 | 在哪里 |
 |------|------|------|
-| 指标 | 制度文档定义的统计指标（如 F27 = 劳动报酬） | `knowledge-base/indicator_catalog.json` |
+| 指标 | 制度文档定义的统计指标（2027 口径：F25 = 上月工作报酬，F27 = 平台派单/按订单计酬） | `knowledge-base/indicator_catalog.json` |
 | 指标编号 | `F` 前缀 = 制度正式指标；`H` 前缀 = 制度草稿/试行指标 | `indicator_catalog.json` 每个指标的 `id` 字段 |
 | `indicators` 字段 | KB 中每条 QA 关联的指标编号列表 | `knowledge-base/qa/faq.json` 每条 QA |
 | `_indicators_topic` | 非指标类条目标记（如程序、抽样、入户技巧） | `faq.json` 部分条目的特殊字段 |
-| `migration_map.json` | 制度变更时指标 rename/remove/add 的映射 | `knowledge-base/migration_map.json` |
+| `migration_map.json` | 制度变更时指标 rename/remove/add 的映射；`added[].module` 可选，默认 `工作情况` | `knowledge-base/migration_map.json` |
 | `regulations-migrate` skill | 制度变更时的标准化 7 步流程 | `.codex/skills/regulations-migrate/` |
 
 ## 3. 区域五级
@@ -45,6 +45,7 @@
 | 知识包发布 | 只有 `build_status=success` 且 `eval_status=passed` 的不可变版本能移动包的 `current_release_id`；回滚同样复用已通过版本 | `knowledge_registry.py::publish_release / rollback_release` |
 | `artifact_manifest.json` | release 产物清单，记录语义产物（bm25 / chunks / chroma.sqlite3）的大小和 SHA-256；chroma 派生段文件打开即重写、不参与校验 | `release_artifacts.py` |
 | `/kb-admin` | 知识包管理页，展示包 / 版本 / 省份绑定 / 审计 / 检索预览；写操作仅系统管理员，省级业务管理员只读本省组合 | `backend/static/kb-admin.html` / `backend/app/api/kb_admin.py` |
+| 知识包漂移 | 知识包源内容与已发布 release 不一致的状态；检测脚本输出 OK / DRIFT / NEW / PENDING / CHECK / ORPHAN，生产机每 2 小时自动检测，有漂移即触发发布链路 | `scripts/kb_pack_drift.py` / `docs/runbooks/20261030-kb-drift-monitor-and-release-chain.md` |
 | `adopted_sources` | 省级包已采纳的外部参考资料；来源 `source` 原样保留，适用范围由包归属决定 | `knowledge-base/packs/*/manifest.json` |
 | 标准调查点目录 | 供白名单表单选择的省 / 市 / 县 / 乡 / 社区标准调查点集合；它不是账号数据或知识内容 | `backend/data/region_points.json` |
 
@@ -54,8 +55,8 @@
 
 | 概念 | 定义 | 在哪里 |
 |------|------|------|
-| QA 条目 | KB 中结构化的人工整理条目（question + answer + indicators），当前 435 条 | `knowledge-base/qa/faq.json` |
-| Chunk 条目 | 制度文档 markdown 切片入库后的检索单元，当前 142 条 | `knowledge-base/chunks.jsonl`（构建产物） |
+| QA 条目 | KB 中结构化的人工整理条目（question + answer + indicators），当前 432 条 | `knowledge-base/qa/faq.json` |
+| Chunk 条目 | 制度文档 markdown 切片入库后的检索单元，当前 146 条 | `knowledge-base/chunks.jsonl`（构建产物） |
 | 双轨检索 | QA 与 chunk 双源同时入库，BM25 + Chroma 都覆盖 | `build_bm25.py` / `bm25.py` 同时加载两源 |
 | Hybrid 检索 | Chroma 向量检索 + BM25 关键词检索 + RRF 融合 | `rag/retriever.py` 的 `retrieve()` 函数 |
 | RRF | Reciprocal Rank Fusion，Cormack 2009 提出的排名融合算法，c=60 | `rag/pure.py::rrf_fuse()` |

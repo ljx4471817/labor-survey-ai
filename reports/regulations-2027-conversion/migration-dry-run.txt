@@ -1,0 +1,38 @@
+=== Migration Report ===
+Renamed entries:  93
+Removed flags:    41
+Body text fixes:  156
+Eval text fixes:  12
+
+removed: F25: 13 entries (, 093, 095, 113, 125, 126, 136, 137, 138, 139, 140...)
+removed: F26: 4 entries (, 083, 127, 306, 346)
+removed: F26.1: 1 entries (, 346)
+removed: F26.2: 5 entries (, 294, 308, 319, 335, 346)
+removed: F28: 16 entries (, 016, 094, 110, 112, 113, 118, 136, 137, 138, 140...)
+removed: F28.1: 2 entries (, 094, 285)
+renamed: F27→F25: 22 entries (, 058, 059, 083, 084, 085, 086, 163, 174, 212, 237...)
+renamed: F29→F28: 1 entries (, 024)
+renamed: F30.1→F29.1: 1 entries (, 347)
+renamed: F30→F29: 2 entries (, 026, 347)
+renamed: F31.1→F30.1: 16 entries (, 048, 097, 098, 149, 150, 160, 175, 203, 217, 219...)
+renamed: F31.2→F30.2: 1 entries (, 348)
+renamed: F31.3→F30.3: 6 entries (, 047, 053, 099, 156, 331, 348)
+renamed: F31→F30: 21 entries (, 047, 049, 096, 134, 144, 147, 152, 159, 160, 175...)
+renamed: F32.1→F31.1: 2 entries (, 157, 229)
+renamed: F32.2→F31.2: 1 entries (, 157)
+renamed: F32.3→F31.3: 2 entries (, 342, 349)
+renamed: F32→F31: 4 entries (, 157, 229, 342, 349)
+renamed: F33→F32: 6 entries (, 052, 152, 230, 314, 321, 331)
+renamed: F34→F33: 12 entries (, 049, 054, 144, 145, 155, 204, 220, 227, 228, 296...)
+renamed: F35→F34: 1 entries (, 313)
+renamed: F36.1→F35.1: 1 entries (, 350)
+renamed: F36→F35: 7 entries (, 054, 145, 147, 200, 230, 313, 350)
+renamed: F37→F36: 4 entries (, 096, 147, 255, 322)
+renamed: F38→F37: 13 entries (, 050, 051, 107, 134, 135, 147, 151, 256, 257, 258...)
+renamed: F39→F38: 1 entries (, 351)
+renamed: F40→F39: 1 entries (, 352)
+renamed: F41→F40: 1 entries (, 353)
+
+41 entries tagged with _indicators_removed — open faq.json and search for this key to review them.
+
+[Dry run — no changes written. Use --write to apply.]
